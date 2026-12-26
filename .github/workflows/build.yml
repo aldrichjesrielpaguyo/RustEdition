@@ -35,6 +35,7 @@ jobs:
       - name: Build mod
         run: |
           cd "$(cat project_dir.txt)"
+          sed -i 's/modImplementation /implementation /g' build.gradle
           gradle build
 
       - name: Upload JAR
