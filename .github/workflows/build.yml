@@ -36,6 +36,8 @@ jobs:
         run: |
           cd "$(cat project_dir.txt)"
           sed -i 's/modImplementation /implementation /g' build.gradle
+          sed -i 's/client\.gui\.setScreenAndShow(/client.gui.setScreen(/g' src/client/java/com/rustedition/client/RustEditionClient.java
+          sed -i 's/client\.player\.displayClientMessage(Component\.literal("RUST » " + message), true);/client.player.sendOverlayMessage(Component.literal("RUST » " + message));/' src/client/java/com/rustedition/client/RustEditionClient.java
           gradle build
 
       - name: Upload JAR
